@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Member search</h1>
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Name or email" autofocus>
+  <button type="submit">Search</button>
+</form>
+<p>{{ rows|length }} member(s){% if q %} matching "{{ q }}"{% endif %}.</p>
+{% include "_rows.html" %}
+{% endblock %}

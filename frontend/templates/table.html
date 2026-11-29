@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>{{ intro }}</p>
+{% if sql %}<details><summary>SQL</summary><pre>{{ sql }}</pre></details>{% endif %}
+{% include "_rows.html" %}
+{% endblock %}

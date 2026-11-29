@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Book a session</h1>
+<p>Adds a row to <code>booking</code>. The app checks capacity first; any database
+error (duplicate booking, a member or session that does not exist) is shown here.</p>
+
+{% if message %}
+<div class="msg {{ 'ok' if ok else 'err' }}">{{ message }}</div>
+{% endif %}
+
+<form method="post">
+  <label for="member_id">Member ID</label>
+  <input id="member_id" name="member_id" type="number" list="members"
+         value="{{ form.member_id }}" required>
+  <datalist id="members">
+    {% for id, name in member_opts %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+  </datalist>
+
+  <label for="session_id">Session ID</label>
+  <input id="session_id" name="session_id" type="number" list="sessions"
+         value="{{ form.session_id }}" required>
+  <datalist id="sessions">
+    {% for id, d, cname in session_opts %}<option value="{{ id }}">{{ d }} {{ cname }}</option>{% endfor %}
+  </datalist>
+
+  <p><button type="submit">Book</button></p>
+</form>
+{% endblock %}
