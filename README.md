@@ -45,13 +45,13 @@ Set your MySQL login. These are the only settings the app reads:
 
 macOS / Linux:
 ```bash
-export DB_PASSWORD=yourpassword
+export DB_PASSWORD=gym12345
 python app.py
 ```
 
 Windows (PowerShell):
 ```powershell
-$env:DB_PASSWORD="yourpassword"
+$env:DB_PASSWORD="gym12345"
 python app.py
 ```
 
